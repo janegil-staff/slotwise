@@ -4,8 +4,6 @@
 
 **Time-zone aware booking slots for appointment, class and service apps.** Turn opening hours and existing bookings into the slots a customer can pick, with buffers, staff and double-booking checks. Zero dependencies.
 
-**[Live demo →](https://janegil-staff.github.io/slotwise/)**
-
 - **Opening hours in local time.** Write `09:00–17:00` in `Europe/Oslo` and it stays right across daylight saving changes.
 - **Real-world rules.** Date overrides for holidays, hours past midnight, lunch breaks, buffers, minimum notice, step size, start-time alignment and a daily cap.
 - **Staff and rooms.** "Any available" slots across several resources, and fair auto-assignment of who gets each booking.
@@ -200,10 +198,7 @@ npm install
 npm test            # vitest
 npm run typecheck   # tsc
 npm run build       # ESM + CJS + types into dist/
-npm run demo:serve  # build and preview the demo from docs/
 ```
-
-The demo in `docs/` deploys to GitHub Pages on every push to `main`.
 
 ## Changelog
 
