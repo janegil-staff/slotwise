@@ -1,5 +1,7 @@
 # slotwise
 
+[![CI](https://github.com/janegil-staff/slotwise/actions/workflows/ci.yml/badge.svg)](https://github.com/janegil-staff/slotwise/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/slotwise)](https://www.npmjs.com/package/slotwise)
+
 Time-zone aware booking slots for appointment, class and service apps. Zero dependencies.
 
 - Weekly opening hours written in local time, with date overrides (holidays, special hours)
