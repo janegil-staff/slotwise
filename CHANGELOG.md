@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.3 — 2026-12-15
+
+- Live demo is back at https://janegil-staff.github.io/slotwise/, deployed by GitHub Actions
+- `homepage` points to the live demo
+
+
 ## 0.2.2 — 2026-12-15
 
 - Remove the GitHub Pages demo and its broken link from the README

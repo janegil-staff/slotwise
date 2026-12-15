@@ -1,6 +1,6 @@
 {
   "name": "slotwise",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Time-zone aware booking slots: opening hours, buffers, staff and double-booking checks. Zero dependencies.",
   "author": "Jan Egil Staff Øvretveit",
   "license": "MIT",
@@ -36,14 +36,16 @@
     "build": "tsup src/index.ts --format esm,cjs --dts --clean",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "demo": "npm run build && cp dist/index.js docs/slotwise.js && node -p \"require('./package.json').version\" > docs/version.txt",
+    "demo:serve": "npm run demo && npx --yes serve docs"
   },
   "devDependencies": {
     "tsup": "^8.3.5",
     "typescript": "^5.7.2",
     "vitest": "^2.1.8"
   },
-  "homepage": "https://github.com/janegil-staff/slotwise#readme",
+  "homepage": "https://janegil-staff.github.io/slotwise/",
   "keywords": [
     "booking",
     "scheduling",

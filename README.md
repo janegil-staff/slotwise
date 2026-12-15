@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/janegil-staff/slotwise/actions/workflows/ci.yml/badge.svg)](https://github.com/janegil-staff/slotwise/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/slotwise)](https://www.npmjs.com/package/slotwise) [![license](https://img.shields.io/npm/l/slotwise)](./LICENSE)
 
+**[Live demo →](https://janegil-staff.github.io/slotwise/)** Set opening hours and staff, click a slot to book it, and watch slotwise update.
+
 **Time-zone aware booking slots for appointment, class and service apps.** Turn opening hours and existing bookings into the slots a customer can pick, with buffers, staff and double-booking checks. Zero dependencies.
 
 - **Opening hours in local time.** Write `09:00–17:00` in `Europe/Oslo` and it stays right across daylight saving changes.
@@ -198,6 +200,7 @@ npm install
 npm test            # vitest
 npm run typecheck   # tsc
 npm run build       # ESM + CJS + types into dist/
+npm run demo:serve  # build and preview the live demo from docs/
 ```
 
 ## Changelog
