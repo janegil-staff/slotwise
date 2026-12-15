@@ -1,16 +1,7 @@
 {
   "name": "slotwise",
   "version": "0.2.1",
-  "description": "Time-zone aware booking slots: opening hours, buffers, capacity and double-booking checks. Zero dependencies.",
-  "keywords": [
-    "booking",
-    "scheduling",
-    "availability",
-    "slots",
-    "calendar",
-    "timezone",
-    "appointments"
-  ],
+  "description": "Time-zone aware booking slots: opening hours, buffers, staff and double-booking checks. Zero dependencies.",
   "author": "Jan Egil Staff Øvretveit",
   "license": "MIT",
   "repository": {
@@ -53,5 +44,19 @@
     "typescript": "^5.7.2",
     "vitest": "^2.1.8"
   },
-  "homepage": "https://janegil-staff.github.io/slotwise/"
+  "homepage": "https://janegil-staff.github.io/slotwise/",
+  "keywords": [
+    "booking",
+    "scheduling",
+    "availability",
+    "slots",
+    "appointments",
+    "calendar",
+    "timezone",
+    "opening-hours",
+    "staff",
+    "resources",
+    "double-booking",
+    "typescript"
+  ]
 }
