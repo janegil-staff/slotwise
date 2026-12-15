@@ -200,7 +200,7 @@ npm install
 npm test            # vitest
 npm run typecheck   # tsc
 npm run build       # ESM + CJS + types into dist/
-npm run demo:serve  # build and preview the live demo from docs/
+npm run demo:serve  # build and preview the live demo from docs/ (npm version rebuilds it too)
 ```
 
 ## Changelog

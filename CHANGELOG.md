@@ -2,7 +2,7 @@
 
 ## 0.2.3 — 2026-12-15
 
-- Live demo is back at https://janegil-staff.github.io/slotwise/, deployed by GitHub Actions
+- Live demo is back at https://janegil-staff.github.io/slotwise/, served from docs/ on main
 - `homepage` points to the live demo
 
 

@@ -38,7 +38,8 @@
     "typecheck": "tsc --noEmit",
     "prepublishOnly": "npm run typecheck && npm test && npm run build",
     "demo": "npm run build && cp dist/index.js docs/slotwise.js && node -p \"require('./package.json').version\" > docs/version.txt",
-    "demo:serve": "npm run demo && npx --yes serve docs"
+    "demo:serve": "npm run demo && npx --yes serve docs",
+    "version": "npm run demo && git add docs"
   },
   "devDependencies": {
     "tsup": "^8.3.5",
