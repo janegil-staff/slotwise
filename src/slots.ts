@@ -1,5 +1,5 @@
 // src/slots.ts
-import type { DateInput, Slot, SlotOptions, TimeRange, Weekday } from "./types.js";
+import type { DateInput, NextAvailableOptions, Slot, SlotOptions, TimeRange, Weekday } from "./types.js";
 import { DAY, MINUTE, dateKey, localDateKey, localParts, parseClock, toMs, zonedToUtc } from "./time.js";
 
 const WEEKDAYS: Weekday[] = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
@@ -35,9 +35,11 @@ function openWindows(opts: SlotOptions, from: number, to: number): Window[] {
     const ranges: TimeRange[] = overrides[key] ?? weekly[WEEKDAYS[d.getUTCDay()]] ?? [];
 
     for (const range of ranges) {
-      const startMin = parseClock(range.start);
+      let startMin = parseClock(range.start);
       let endMin = parseClock(range.end);
       if (endMin <= startMin) endMin += 24 * 60; // runs past midnight
+      if (opts.align) startMin = Math.ceil(startMin / opts.align) * opts.align;
+      if (startMin >= endMin) continue;
       const start = zonedToUtc(y, m, day, startMin, timeZone);
       const end = zonedToUtc(y, m, day, endMin, timeZone);
       if (end > start) windows.push({ start, end });
@@ -64,12 +66,22 @@ export function getSlots(opts: SlotOptions): Slot[] {
   assertMinutes("bufferBefore", before, 0);
   assertMinutes("bufferAfter", after, 0);
   assertMinutes("capacity", capacity, 1);
+  if (opts.align !== undefined) assertMinutes("align", opts.align, 1);
+  if (opts.maxPerDay !== undefined) assertMinutes("maxPerDay", opts.maxPerDay, 0);
   if (to <= from) return [];
 
   const busy = (opts.busy ?? [])
     .map((b) => ({ start: toMs(b.start), end: toMs(b.end) }))
     .filter((b) => b.end > b.start)
     .sort((a, b) => a.start - b.start);
+
+  const perDay = new Map<string, number>();
+  if (opts.maxPerDay !== undefined) {
+    for (const b of busy) {
+      const key = localDateKey(b.start, opts.timeZone);
+      perDay.set(key, (perDay.get(key) ?? 0) + 1);
+    }
+  }
 
   const slots: Slot[] = [];
   const seen = new Set<number>();
@@ -80,14 +92,20 @@ export function getSlots(opts: SlotOptions): Slot[] {
       const e = s + len;
       if (s < from || e > to || s < earliest || seen.has(s)) continue;
 
-      const lo = s - before * MINUTE;
-      const hi = e + after * MINUTE;
+      // Every booking, existing or new, gets `before` minutes ahead of it and `after` minutes behind it.
+      // So a candidate needs (before + after) free minutes on each side of any busy interval.
+      const pad = (before + after) * MINUTE;
+      const lo = s - pad;
+      const hi = e + pad;
       let clashes = 0;
       for (const b of busy) {
         if (b.start >= hi) break;
         if (b.end > lo) clashes++;
       }
       if (clashes >= capacity) continue;
+      if (opts.maxPerDay !== undefined && (perDay.get(localDateKey(s, opts.timeZone)) ?? 0) >= opts.maxPerDay) {
+        continue;
+      }
 
       seen.add(s);
       slots.push({ start: new Date(s), end: new Date(e) });
@@ -107,6 +125,23 @@ export function isAvailable(opts: Omit<SlotOptions, "from" | "to" | "step">, sta
     step: 1,
   });
   return slots.some((slot) => slot.start.getTime() === s);
+}
+
+/** The first bookable slot at or after `from`, searching up to `maxDays` ahead (default 60). */
+export function nextAvailable(opts: NextAvailableOptions): Slot | null {
+  const maxDays = opts.maxDays ?? 60;
+  assertMinutes("maxDays", maxDays, 1);
+  const start = toMs(opts.from);
+  const limit = start + maxDays * DAY;
+  const chunk = 7 * DAY;
+
+  for (let from = start; from < limit; from += chunk) {
+    // Overlap chunks by one slot length so a slot on a chunk border isn't missed.
+    const to = Math.min(from + chunk + opts.duration * MINUTE, limit);
+    const found = getSlots({ ...opts, from, to });
+    if (found.length > 0) return found[0];
+  }
+  return null;
 }
 
 /** Group slots by local date "YYYY-MM-DD" in the given time zone. */

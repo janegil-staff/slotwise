@@ -3,3 +3,5 @@ dist
 *.log
 .DS_Store
 coverage
+docs/slotwise.js
+docs/version.txt

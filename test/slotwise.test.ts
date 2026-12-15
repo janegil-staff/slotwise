@@ -48,12 +48,22 @@ describe("getSlots", () => {
       bufferAfter: 15,
       busy: [{ start: "2026-12-14T09:30:00Z", end: "2026-12-14T10:00:00Z" }],
     });
-    // 08:00 local slot (08:00Z-09:00Z) + 15 min buffer ends 09:15Z, fine.
-    // 08:30Z slot ends 09:30Z + buffer 09:45Z → clashes.
-    expect(slots.map(iso)).toEqual([
-      "2026-12-14T08:00:00.000Z",
-      "2026-12-14T10:00:00.000Z",
-    ]);
+    // 08:00Z slot + 15 min buffer ends 09:15Z, before the 09:30Z booking: fine.
+    // 08:30Z slot + buffer ends 09:45Z → clashes.
+    // 10:00Z slot starts right as the booking ends, inside its 15 min buffer → clashes.
+    expect(slots.map(iso)).toEqual(["2026-12-14T08:00:00.000Z"]);
+  });
+
+  it("keeps the buffer after an existing booking", () => {
+    const busy = [{ start: "2026-12-14T08:00:00Z", end: "2026-12-14T09:00:00Z" }];
+    const slots = getSlots({ ...base, step: 15, bufferAfter: 15, busy });
+    expect(slots[0].start.toISOString()).toBe("2026-12-14T09:15:00.000Z");
+  });
+
+  it("adds before and after buffers between bookings", () => {
+    const busy = [{ start: "2026-12-14T08:00:00Z", end: "2026-12-14T09:00:00Z" }];
+    const slots = getSlots({ ...base, step: 5, bufferBefore: 10, bufferAfter: 5, busy });
+    expect(slots[0].start.toISOString()).toBe("2026-12-14T09:15:00.000Z");
   });
 
   it("allows overlapping bookings up to capacity", () => {
